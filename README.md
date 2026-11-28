@@ -91,5 +91,5 @@ Import the STL into your slicer.
 
 ## Notes
 
-- "Inverted" is interpreted as the hook opening facing up. To change it, edit the `path` definition in the SCAD file.
+- The hook opens downward, so it can catch a gutter or rail from below. The pole enters the socket from below, and the hook sits at the top of the pole. To change the opening direction, edit the `path` definition in the SCAD file and move the `socket()` module to match.
 - The renders confirm the geometry, not fit or strength. Verify both with a physical print.
