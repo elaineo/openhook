@@ -1,6 +1,6 @@
-// Inverted light-string hook with slip-joint socket for 1/2" PVC pipe.
-// The socket takes the pole end from above; the hook arm drops down and
-// bends into a J whose opening faces up.
+// Light-string hook with slip-joint socket for 1/2" PVC pipe.
+// The socket takes the pole end from below; the hook arm rises from the
+// socket and bends over into a J whose opening faces down.
 // Units: mm. Print the socket with the pole axis vertical (as shown).
 
 /* [Pipe / socket] */
@@ -15,16 +15,16 @@ screw_d     = 3.4;    // set screw clearance (#6 / M3)
 wire_r      = 4.5;    // bar radius (9 mm stock)
 arm_drop    = 35;     // shank length below socket
 bowl_r      = 25;     // centerline radius of the J bend
-tip_angle   = 60;     // where the tip ends, degrees past the bottom-right
+tip_angle   = 60;     // where the tip ends, degrees
 seg         = 4;      // degrees per arc segment
 
 socket_id   = pipe_od + clearance;
 socket_od   = socket_id + 2 * socket_wall;
 
-// Centerline in the XZ plane: shank down, then CCW arc through the bottom
-// and up the right side to the tip.
+// Centerline in the XZ plane: shank up from the socket, then CW arc over
+// the top and down the right side to the tip.
 arc_pts = [for (a = [180 : seg : 360 + tip_angle])
-             [bowl_r + bowl_r * cos(a), 0, -arm_drop + bowl_r * sin(a)]];
+             [bowl_r + bowl_r * cos(a), 0, arm_drop - bowl_r * sin(a)]];
 path = concat([[0, 0, 0]], [for (p = arc_pts) p]);
 
 module tube(p, r) {
@@ -37,9 +37,9 @@ module tube(p, r) {
 
 module socket() {
     difference() {
-        cylinder(d = socket_od, h = socket_len);
-        translate([0, 0, floor_t]) cylinder(d = socket_id, h = socket_len);
-        translate([0, 0, socket_len - 10])
+        translate([0, 0, -socket_len]) cylinder(d = socket_od, h = socket_len);
+        translate([0, 0, -socket_len]) cylinder(d = socket_id, h = socket_len - floor_t);
+        translate([0, 0, -socket_len + 10])
             rotate([0, 90, 0]) cylinder(d = screw_d, h = 100, center = true);
     }
 }
